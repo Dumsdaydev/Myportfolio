@@ -1,97 +1,126 @@
 .hero {
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    gap: 35px;
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0b0b0b 0%, #141414 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-align: center;
+  padding: 100px 8% 60px;
+  box-sizing: border-box;
 }
 
+/* ===== PROFILE IMAGE ===== */
 .hero img {
-    margin-top: 150px;
-    border: 3px solid white;
-    border-radius: 50%;
-    width: 25%;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ff6b00;
+  box-shadow: 0 0 25px rgba(255, 107, 0, 0.2);
+  margin-bottom: 25px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
+.hero img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(255, 107, 0, 0.3);
+}
+
+/* ===== TITLE ===== */
 .hero h1 {
-    text-align: center;
-    width: 70%;
-    font-size: 90px;
-    font-weight: 600;
+  font-size: 2.4rem;
+  font-weight: 700;
+  max-width: 900px;
+  line-height: 1.4;
+  margin-bottom: 15px;
 }
 
-.hero h1 span{
-    background: linear-gradient(270deg, #df8908 10%, #b415ff 100%);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+.hero h1 span {
+  color: #ff6b00;
 }
 
+/* ===== SUBTEXT ===== */
 .hero p {
-    width: 50%;
-    text-align: center;
-    font-size: 24px;
-    line-height: 40px;
+  font-size: 1.05rem;
+  color: #cfcfcf;
+  margin-bottom: 40px;
 }
 
+/* ===== ACTION BUTTONS ===== */
 .hero-action {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    font-size: 24px;
-    font-weight: 500;
-    margin-bottom: 50px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
-.hero-connect {
-    padding: 25px 45px;
-    border-radius: 50px;
-    background: linear-gradient(264deg, #df8908 -5.09%, #b415ff 106.28%);
-    cursor: pointer;
-}
-
+.hero-connect,
 .hero-resume {
-    padding: 25px 75px;
-    border-radius: 50px;
-    border: 2px solid #fff;
-    cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 12px 30px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Connect Button (Primary) */
+.hero-connect {
+  background: linear-gradient(90deg, #ff6b00, #ff914d);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(255, 107, 0, 0.3);
 }
 
 .hero-connect:hover {
-    border: 2px solid white;
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px rgba(255, 107, 0, 0.4);
+}
+
+/* Resume Button (Outlined) */
+.hero-resume {
+  border: 2px solid #ff6b00;
+  color: #ff6b00;
+  background: transparent;
 }
 
 .hero-resume:hover {
-    border-color: #b415ff
+  background: #ff6b00;
+  color: #fff;
+  transform: translateY(-3px);
 }
 
-@media(max-width:768px){
-    .hero img{
-        margin-top: 120px;
-        width: 260px;
-    }
-    .hero h1 {
-        margin-top: 50px;
-        width: 90%;
-        font-size: 50px;
-    }
-    .hero p{
-        width: 60%;
-        font-size: 18px;
-        line-height: 32px;
-        margin: 10px 0px;
-    }
-    .hero-action {
-        gap: 16px;
-        font-size: 18px;
-        font-weight: 500;
-        margin-bottom: 50px;
-    }
-    .hero-connect{
-        padding: 20px 30px;
-        border-radius: 40px;
-    }
-    .hero-resume{
-        padding: 20px 50px;
-        border-radius: 40px;
-    }
+/* Anchor Link */
+.anchor-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 900px) {
+  .hero {
+    padding: 100px 5% 60px;
+  }
+
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+    max-width: 90%;
+  }
+
+  .hero img {
+    width: 180px;
+    height: 180px;
+  }
+
+  .hero-action {
+    flex-direction: column;
+    gap: 15px;
+  }
 }

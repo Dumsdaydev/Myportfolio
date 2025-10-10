@@ -1,102 +1,138 @@
-img {
-    width: 200px;
-    height: auto;
-}
-
 .navbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 10px 100px;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  background: rgba(15, 15, 15, 0.75);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
 }
 
+.nav-content {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+}
+
+.nav-logo {
+  height: 50px;
+  cursor: pointer;
+}
+
+/* keep nav-menu layout same on desktop */
 .nav-menu {
-    display: flex;
-    align-items: center;
-    list-style: none;
-    gap: 30px;
-    font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+  transition: right 0.3s ease;
 }
 
-.nav-menu li{
-    display: flex;
+/* text + underline behavior */
+.nav-menu li p {
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+  transition: 0.3s;
+}
+
+.nav-menu li p::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background: linear-gradient(90deg, #ff6b00, #ff914d);
+  transition: width 0.3s ease;
+}
+
+.nav-menu li p:hover::after,
+.nav-menu li p.active::after {
+  width: 100%;
+}
+
+/* CTA button */
+.nav-connect a {
+  background: linear-gradient(90deg, #ff6b00, #ff914d);
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.nav-connect a:hover {
+  background: linear-gradient(90deg, #ff6b00, #ff914d);
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px rgba(255, 107, 0, 0.4);
+}
+
+/* toggle icon (hidden on desktop) */
+.nav-toggle {
+  display: none;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  /* do not set position here; it becomes fixed in mobile media query */
+}
+
+/* 🔹 Mobile View */
+@media (max-width: 768px) {
+  .nav-menu {
     flex-direction: column;
-    gap: 5px;
-    cursor: pointer;
-}
+    position: fixed;
+    top: 0;
+    right: -350px;
+    width: 200px;
+    height: 100vh;
+    background: rgba(15, 15, 15, 0.95);
+    padding-top: 5rem;
+    gap: 1.5rem;
+    transition: right 0.3s ease;
+    box-shadow: -3px 0 15px rgba(0, 0, 0, 0.5);
+    z-index: 1100; /* ensure menu sits below the toggle */
+  }
 
-.nav-menu li img {
-    display: flex;
-    margin: auto;
-}
+  /* ONLY change the logo sizing on mobile, keep other images untouched */
+  .nav-logo {
+    width: 120px; /* smaller on mobile */
+    height: auto;
+  }
 
-.nav-menu img{
-    width: 50%;
-}
+  .nav-menu.open {
+    right: 0;
+  }
 
-.nav-connect {
-    padding: 20px 40px;
-    border-radius: 50px;
-    background: linear-gradient(267deg, #DA7C25 0.36%, #b923e1 102.06%);
-    font-size: 22px;
-    cursor: pointer;
-    transition: 0.5s;
-}
-
-.nav-connect:hover {
-    transform: scale(1.05);
-}
-
-.anchor-link {
-    text-decoration: none;
-    color: white;
-}
-
-.nav-mob-close{
+  .nav-connect {
     display: none;
+  }
+
+  /* Make the toggle a fixed element above the menu so it's always clickable */
+  .nav-toggle {
+    display: block;
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    font-size: 1.6rem;
+    z-index: 1110; /* higher than .nav-menu so it's clickable */
+    color: #fff;
+    background: transparent;
+  }
 }
 
-.nav-mob-open {
-    display: none;
-}
+/* ====== Smaller devices tweaks ====== */
+@media (max-width: 500px) {
+  .nav-logo {
+    width: 95px;
+  }
 
-@media(max-width:768px){
-    .navbar{
-        margin: 20px 50px;
-    }
-    .nav-connect {
-        display: none;
-    }
-    .nav-mob-open{
-        display: block;
-        position: relative;
-        right: -30px;
-        width: 7%;
-    }
-    .nav-mob-close{
-        display: block;
-        position: relative;
-        top: 20px;
-        left: 200px;
-        max-width: 20%;
-    }
-    .nav-menu{
-        position: fixed;
-        flex-direction: column;
-        align-items: start;
-        top: 0;
-        gap: 30px;
-        background-color: #1f0016;
-        width: 270px;
-        height: 100%;
-        z-index: 2;
-        transition: right 0.5s;
-        right: -350px;
-    }
-    .nav-menu li{
-        font-size: 30px;
-        padding-left: 70px;
-        flex-direction: row;
-        gap: 20px;
-    }
+  .nav-content {
+    padding: 0.8rem 1rem;
+  }
 }

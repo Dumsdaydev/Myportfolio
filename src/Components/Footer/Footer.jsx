@@ -1,35 +1,66 @@
-import React from 'react'
-import './Footer.css'
-import logo from '../../assets/logo.png'
-import user_icon from '../../assets/user_icon.svg'
+import React from "react";
+import "./Footer.css";
+import logo from "../../assets/logo.png";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaSquareXTwitter } from "react-icons/fa6";
 
 const Footer = () => {
   return (
-    <div className='footer'>
-      <div className="footer-top">
-        <div className="footer-top-left">
-            <img src={logo} alt="" />
-            <p>I am a frontend developer from, Nigeria with 3years of experience.</p>
-        </div>
-        <div className="footer-top-right">
-            <div className="footer-email-input">
-                <img src={user_icon} alt="" />
-                <input type="email" placeholder='Enter your email' />
-            </div>
-            <div className="footer-subscribe">Subscribe</div>
-        </div>
-      </div>
-      <hr />
-      <div className="footer-bottom">
-        <div className="footer-bottom-left">&copy; 2025 Dunsin Agboola. All rights reserved.</div>
-        <div className="footer-bottom-right">
-            <p>Term of Services</p>
-            <p>Privacy policy</p>
-            <p>Connect with me</p>
-        </div>
-      </div>
-    </div>
-  )
-}
+    <footer className="footer">
+      <div className="footer-container">
 
-export default Footer
+        {/* Top Section */}
+        <div className="footer-top">
+          <div className="footer-left">
+            <img src={logo} alt="Logo" className="footer-logo" />
+            <p className="footer-desc">
+              I’m a frontend developer from Nigeria with 3 years of experience
+              crafting modern, responsive websites.
+            </p>
+          </div>
+
+          <div className="footer-socials">
+            <a
+              href="https://github.com/Dumsdaydev"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-icon"
+            >
+              <FaGithub />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/dunsin-agboola-144462340/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-icon"
+            >
+              <FaLinkedin />
+            </a>
+            <a
+              href="https://x.com/dumsday007"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-icon"
+            >
+              <FaSquareXTwitter />
+            </a>
+          </div>
+        </div>
+
+        <hr />
+
+        {/* Bottom Section */}
+        <div className="footer-bottom">
+          <p>© 2025 Dunsin Agboola. All rights reserved.</p>
+          <div className="footer-links">
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;
+

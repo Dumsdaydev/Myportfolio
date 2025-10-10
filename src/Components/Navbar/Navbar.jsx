@@ -1,64 +1,62 @@
 import React, { useState, useRef } from 'react'
 import './Navbar.css'
 import logo from '../../assets/logo.png'
-import underline from '../../assets/nav_underline.svg'
 import AnchorLink from 'react-anchor-link-smooth-scroll'
-import menu_open from '../../assets/menu_open.svg'
-import menu_close from '../../assets/menu_close.png'
+import { FaBars, FaTimes } from 'react-icons/fa'
 
 const Navbar = () => {
   const [menu, setMenu] = useState('home')
-  const menuRef = useRef();
+  const [isOpen, setIsOpen] = useState(false)
+  const menuRef = useRef()
 
-    const openMenu = () => {
-      menuRef.current.style.right='0';
+  const toggleMenu = () => {
+    setIsOpen(!isOpen)
+    if (!isOpen) {
+      menuRef.current.style.right = '0'
+    } else {
+      menuRef.current.style.right = '-350px'
     }
-    const closeMenu = () => {
-      menuRef.current.style.right='-350px';
-    }
+  }
+
+  const handleClick = (section) => {
+    setMenu(section)
+    setIsOpen(false)
+    menuRef.current.style.right = '-350px'
+  }
 
   return (
-    <div className='navbar'>
-      <img src={logo} alt="logo" />
-        <img src={menu_open} onClick={openMenu} alt="" className='nav-mob-open'/>
-      <ul ref={menuRef} className="nav-menu">
-        <img src={menu_close} onClick={closeMenu} alt="" className='nav-mob-close'/>
-        <li>
-          <AnchorLink className='anchor-link' href='#home'>
-            <p onClick={() => setMenu('home')}>Home</p>
+    <nav className="navbar">
+      <div className="nav-content">
+        <img src={logo} alt="logo" className="nav-logo" />
+
+        <div className="nav-toggle" onClick={toggleMenu}>
+          {isOpen ? <FaTimes /> : <FaBars />}
+        </div>
+
+        <ul ref={menuRef} className={`nav-menu ${isOpen ? 'open' : ''}`}>
+          {['home', 'about', 'services', 'work', 'contact'].map((item) => (
+            <li key={item} onClick={() => handleClick(item)}>
+              <AnchorLink
+                className="anchor-link"
+                offset={50}
+                href={`#${item}`}
+              >
+                <p className={menu === item ? 'active' : ''}>
+                  {item.charAt(0).toUpperCase() + item.slice(1)}
+                </p>
+              </AnchorLink>
+            </li>
+          ))}
+        </ul>
+
+        <div className="nav-connect">
+          <AnchorLink className="anchor-link" offset={50} href="#contact">
+            Connect With Me
           </AnchorLink>
-          {menu === 'home' ? <img src={underline} alt='' /> : null}
-        </li>
-        <li>
-          <AnchorLink className='anchor-link' offset={50} href='#about'>
-            <p onClick={() => setMenu('about')}>About</p>
-          </AnchorLink>
-          {menu === 'about' ? <img src={underline} alt='' /> : null}
-        </li>
-        <li>
-          <AnchorLink className='anchor-link' offset={50} href='#services'>
-            <p onClick={() => setMenu('services')}>Services</p>
-          </AnchorLink>
-          {menu === 'services' ? <img src={underline} alt='' /> : null}
-        </li>
-        <li>
-          <AnchorLink className='anchor-link' offset={50} href='#work'>
-            <p onClick={() => setMenu('work')}>Portfolio</p>
-          </AnchorLink>
-          {menu === 'work' ? <img src={underline} alt='' /> : null}
-        </li>
-        <li>
-          <AnchorLink className='anchor-link' offset={50} href='#contact'>
-            <p onClick={() => setMenu('contact')}>Contact</p>
-          </AnchorLink>
-          {menu === 'contact' ? <img src={underline} alt='' /> : null}
-        </li>
-      </ul>
-      <div className="nav-connect"><AnchorLink className='anchor-link' offset={50} href='#contact'>
-          Connect With Me</AnchorLink></div>
-    </div>
+        </div>
+      </div>
+    </nav>
   )
 }
 
 export default Navbar
-
