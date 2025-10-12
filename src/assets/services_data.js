@@ -11,7 +11,7 @@ const Services_Data = [
     },
     {
         s_no:"03",
-        s_name:"Social media",
+        s_name:"Landing page",
         s_desc:"Web development is the process of building, programming..."
     },
     {

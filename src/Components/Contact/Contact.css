@@ -18,6 +18,11 @@
   margin-bottom: 0.5rem;
 }
 
+.contact-title h1 span{
+  color: #ff6b00;
+}
+
+
 .contact-title img {
   width: 150px;
   position: absolute;

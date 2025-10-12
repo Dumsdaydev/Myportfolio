@@ -11,7 +11,15 @@ const Hero = () => {
       <p>I am a frontend developer from Ado-Ekiti, Nigeria with 5years of experience.</p>
       <div className="hero-action">
         <div className="hero-connect"><AnchorLink className='anchor-link' offset={50} href='#contact'>Connect With Me</AnchorLink></div>
-        <div className="hero-resume">My resume</div>
+       <a
+         href="/Dunsin-Agboola-CV(4).pdf"
+         target="_blank"
+         rel="noopener noreferrer"
+         className="hero-resume"
+       >
+          My Resume
+       </a>
+
       </div>
     </div>
   )

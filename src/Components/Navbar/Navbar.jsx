@@ -34,7 +34,7 @@ const Navbar = () => {
         </div>
 
         <ul ref={menuRef} className={`nav-menu ${isOpen ? 'open' : ''}`}>
-          {['home', 'about', 'services', 'work', 'contact'].map((item) => (
+          {['home', 'about', 'services', 'projects', 'work', 'contact'].map((item) => (
             <li key={item} onClick={() => handleClick(item)}>
               <AnchorLink
                 className="anchor-link"

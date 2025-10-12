@@ -1,14 +1,12 @@
 import React from 'react'
 import './About.css'
-import theme_pattern from '../../assets/theme_pattern.svg'
 import profile_img from '../../assets/profile-img2.jpg'
 
 const About = () => {
   return (
     <div id='about' className='about'>
       <div className="about-title">
-        <h1>About me</h1>
-        <img src={theme_pattern} alt="" />
+        <h1>About <span>me</span></h1>
       </div>
       <div className="about-sections">
         <div className="about-left">
@@ -22,7 +20,7 @@ const About = () => {
                 <div className="about-skill"><p>HTML & CSS</p><hr style={{width:'50%'}}/></div>
                 <div className="about-skill"><p>React JS</p><hr style={{width:'70%'}}/></div>
                 <div className="about-skill"><p>JavaScript</p><hr style={{width:'60%'}}/></div>
-                <div className="about-skill"><p>Next JS</p><hr style={{width:'50%'}}/></div>
+                <div className="about-skill"><p>React native</p><hr style={{width:'50%'}}/></div>
             </div>
         </div>
       </div>

@@ -82,16 +82,21 @@
 
 /* Resume Button (Outlined) */
 .hero-resume {
-  border: 2px solid #ff6b00;
-  color: #ff6b00;
-  background: transparent;
+  background: linear-gradient(90deg, #ff6b00, #ff914d);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  text-decoration: none;
+  display: inline-block;
 }
 
 .hero-resume:hover {
-  background: #ff6b00;
-  color: #fff;
-  transform: translateY(-3px);
+  background: linear-gradient(90deg, #ff914d, #ff6b00);
 }
+
 
 /* Anchor Link */
 .anchor-link {

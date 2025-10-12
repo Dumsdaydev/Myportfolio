@@ -1,7 +1,6 @@
 import React, { useRef } from "react";
 import emailjs from "@emailjs/browser";
 import "./Contact.css";
-import theme_pattern from "../../assets/theme_pattern.svg";
 import mail_icon from "../../assets/mail_icon.svg";
 import call_icon from "../../assets/call_icon.svg";
 import location_icon from "../../assets/location_icon.svg";
@@ -34,13 +33,12 @@ const Contact = () => {
   return (
     <div id="contact" className="contact">
       <div className="contact-title">
-        <h1>Get in touch</h1>
-        <img src={theme_pattern} alt="" />
+        <h1>Get in <span>touch</span></h1>
       </div>
 
       <div className="contact-section">
         <div className="contact-left">
-          <h1>Let's talk</h1>
+          <h1>Let's <span>talk</span></h1>
           <p>
             I'm currently available to take on new projects, so feel free to
             send me a message about anything that you want me to work on. You
