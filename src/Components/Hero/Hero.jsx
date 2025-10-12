@@ -12,13 +12,13 @@ const Hero = () => {
       <div className="hero-action">
         <div className="hero-connect"><AnchorLink className='anchor-link' offset={50} href='#contact'>Connect With Me</AnchorLink></div>
        <a
-         href="/Dunsin-Agboola-CV(4).pdf"
-         target="_blank"
-         rel="noopener noreferrer"
-         className="hero-resume"
+          href="/Dunsin-Agboola-Resume.pdf"
+          download="Dunsin-Agboola-Resume.pdf"
+          className="hero-resume"
        >
-          My Resume
+          Download Resume
        </a>
+
 
       </div>
     </div>
